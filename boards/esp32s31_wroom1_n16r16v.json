@@ -1,0 +1,31 @@
+{
+  "build": {
+    "core": "esp32",
+    "mcu": "esp32s31",
+    "f_cpu": "320000000L",
+    "f_flash": "80000000L",
+    "flash_mode": "qio",
+    "variant": "esp32s31",
+    "toolchain": "riscv32-esp"
+  },
+  "connectivity": [
+    "bluetooth",
+    "wifi"
+  ],
+  "debug": {
+    "openocd_target": "esp32s31.cfg"
+  },
+  "frameworks": [
+    "espidf"
+  ],
+  "name": "ESP32-S31-WROOM-1-N16R16V (16 MB flash, 16 MB octal PSRAM)",
+  "upload": {
+    "flash_size": "16MB",
+    "maximum_ram_size": 327680,
+    "maximum_size": 7340032,
+    "require_upload_port": true,
+    "speed": 460800
+  },
+  "url": "https://documentation.espressif.com/esp32-s31-wroom-1_wroom-1u_datasheet_en.html",
+  "vendor": "Espressif"
+}

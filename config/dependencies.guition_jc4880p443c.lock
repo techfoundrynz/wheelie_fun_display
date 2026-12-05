@@ -154,6 +154,6 @@ direct_dependencies:
 - espressif/esp_lcd_touch_gt911
 - espressif/esp_wifi_remote
 - idf
-manifest_hash: fffddee5a5e2174b9d2c54618b6466d7574fcf2d5f518fb3de60fa26b6898417
+manifest_hash: 26b45749af0d4928a5903e00cd12421e651ac59b90e6f041c96d8a932ec9e122
 target: esp32p4
 version: 3.0.0

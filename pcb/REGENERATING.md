@@ -1,6 +1,6 @@
 # Regenerating PCB documentation assets
 
-Agent/maintainer instructions only, following [the CAD regeneration workflow](../cad/REGENERATING.md). Do not add this file to public Pages routes, links or artifacts. Rider-facing wiring, downloads and pictures belong in each board's `README.md`.
+Agent/maintainer instructions only. Mechanical CAD has separate [native-model maintenance instructions](../cad/MAINTAINING.md). Do not add this file to public Pages routes, links or artifacts. Rider-facing wiring, downloads and pictures belong in each board's `README.md`.
 
 ## Source and scope
 

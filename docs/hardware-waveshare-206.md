@@ -38,12 +38,12 @@ BLE is the default vehicle transport. CAN and UART appear in Settings only after
 
 ## Case and handlebar mount
 
-![Portrait and landscape Waveshare 2.06 cases with handlebar clamps](images/waveshare-206-mounted.png)
+![Waveshare 2.06 module case with the cover hidden](../cad/images/waveshare-206-interior.png)
 
-The [case and mount guide](../cad/waveshare-206/README.md) has part downloads, dimensions, a fastener list and assembly views for a nominal **22.225 mm (7/8-inch)** handlebar.
+The [display cases and mounts guide](../cad/README.md) includes the editable SolidCraft assembly with the Waveshare module case and shared two-screw clamp for a nominal **22.225 mm (7/8-inch)** handlebar.
 
 - Rotate the same casing on its square mounting pattern for portrait or landscape, then match **Settings > Orientation**.
-- Fit the [cable grommet](../cad/waveshare-206/README.md#cable-grommet-installation) to the 6 mm cable jacket before attaching oversized connectors.
+- The clamp seats directly on the handlebar. The cable grommet is sized for a nominal 3.7 mm cable jacket; verify the actual cable fit before attaching oversized connectors.
 - Check your real display and printed parts against the model before final assembly.
 
 ## USB recovery and checks

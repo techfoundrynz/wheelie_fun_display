@@ -29,9 +29,9 @@ These previews are generated from the current shared UI with illustrative connec
 
 ## Case and handlebar mount
 
-![GUITION case and handlebar clamp](images/guition-43-mounted.png)
+![GUITION module case with the cover hidden](../cad/images/guition-43-interior.png)
 
-The [GUITION case and mount guide](../cad/guition-43/README.md) includes the shared editable Fusion archive, five STEP downloads, shaded views and an assembly animation. It covers the rear housing, aluminium clamp, split handlebar liner, cable grommet and additional display mounting screws. Check the real module against the CAD's explicitly unverified display-depth reference before fabrication.
+The [display cases and mounts guide](../cad/README.md) includes the editable SolidCraft assembly with the GUITION housing, shared two-screw aluminium clamp and cable grommet. The clamp seats directly on the handlebar. Check the real module against the CAD's unverified display-depth reference and confirm screw engagement before fabrication.
 
 ## CAN breakout board
 

@@ -4,6 +4,8 @@ managed_components/
 sdkconfig.*
 !sdkconfig.defaults
 __pycache__/
+cad/*.sc.bak
+cad/.~*.lock
 build/
 simulator/target/
 .vscode/settings.json

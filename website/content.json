@@ -49,18 +49,18 @@
     "description": "Find the right next check for connection, touch or update issues."
   },
   {
+    "source": "docs/hardware-wheelfundisplay.md",
+    "route": "hardware/wheelfundisplay",
+    "title": "WFD 1.64 / 2.06 / 2.41-inch",
+    "group": "Hardware",
+    "description": "Custom WFD PCB, three panel sizes, firmware profiles, native housings and shared handlebar clamp."
+  },
+  {
     "source": "docs/hardware-waveshare-206.md",
     "route": "hardware/waveshare-206",
     "title": "Waveshare S3 2.06-inch",
     "group": "Hardware",
     "description": "AMOLED setup, board wiring, orientation and USB recovery."
-  },
-  {
-    "source": "cad/waveshare-206/README.md",
-    "route": "hardware/waveshare-206/case-mount",
-    "title": "Waveshare case and mount",
-    "group": "Hardware",
-    "description": "STEP downloads, assembly views and hardware for the 2.06-inch casing and clamp."
   },
   {
     "source": "docs/hardware-guition-43.md",
@@ -70,11 +70,11 @@
     "description": "P4/C6 board setup, companion firmware and hardware requirements."
   },
   {
-    "source": "cad/guition-43/README.md",
-    "route": "hardware/guition-43/case-mount",
-    "title": "GUITION case and mount",
+    "source": "cad/README.md",
+    "route": "hardware/cases-mounts",
+    "title": "Display cases and mounts",
     "group": "Hardware",
-    "description": "Case and clamp STEP downloads, Fusion archive, assembly animation and fit checks."
+    "description": "Editable SolidCraft design for WFD, Waveshare and GUITION housings, shared clamps and display fit."
   },
   {
     "source": "pcb/guition-43/README.md",

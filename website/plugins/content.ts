@@ -57,7 +57,7 @@ export function rewriteUrl(url: string, page: PageMeta, catalog: PageMeta[]) {
   else if (source.startsWith("docs/images/"))
     result = siteRoot(page.route) + "assets/images/" + path.basename(source);
   else if (
-    (source.startsWith("cad/") && /\.(step|f3d|f3z)$/.test(source)) ||
+    (source.startsWith("cad/") && /\.(sc|step|png|gif|webp)$/.test(source)) ||
     (source.startsWith("pcb/") && source.endsWith(".epro2"))
   )
     result = siteRoot(page.route) + source;

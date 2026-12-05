@@ -115,6 +115,8 @@ export component Dashboard inherits Window {
     // The opaque locked entry screen does not need the covered page's item tree.
     private property <bool> show-page-content: !(root.screen-locked && root.pin-open);
     in property <bool> screen-asleep;
+    // False when the touch controller failed to start; shows a persistent notice.
+    in property <bool> touch-available: true;
     in property <bool> pin-open;
     in property <bool> pin-pattern;
     in property <int> unlock-method;
@@ -720,6 +722,30 @@ export component Dashboard inherits Window {
         submit => { root.pairing-submit(); }
         cancel => { root.pairing-cancel(); }
         retry => { root.pairing-retry(); }
+    }
+    // Touch controller failed at startup: say so instead of ignoring every tap.
+    // Nothing here can be dismissed without touch, so the notice stays put and
+    // sits along the bottom edge, leaving the ride data readable.
+    if !root.touch-available: touch-banner := Rectangle {
+        x: safe-area.content-inset-x;
+        width: root.width - 2 * safe-area.content-inset-x;
+        height: touch-notice.preferred-height + 20px;
+        y: root.height - safe-area.content-inset-y - self.height;
+        background: Theme.danger;
+        border-radius: Theme.panel-radius;
+        accessible-role: text;
+        accessible-label: touch-notice.text;
+        touch-notice := Text {
+            x: 12px;
+            width: parent.width - 24px;
+            text: "Touchscreen not responding. Restart the display.";
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            wrap: word-wrap;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
     }
     if root.screen-asleep: Rectangle {
         background: #000;

@@ -130,7 +130,8 @@ void render_slint_frame() {
 #if WFD_RENDER_PROFILE
   const auto touch_started = esp_timer_get_time();
 #endif
-  const bool valid = esp_lcd_touch_read_data(hardware.touch) == ESP_OK &&
+  // No touch handle means the controller failed at startup; behave as untouched.
+  const bool valid = hardware.touch && esp_lcd_touch_read_data(hardware.touch) == ESP_OK &&
                      esp_lcd_touch_get_data(hardware.touch, &point, &count, 1) == ESP_OK;
 #if WFD_RENDER_PROFILE
   render_profile::last_touch_us = esp_timer_get_time() - touch_started;

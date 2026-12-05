@@ -8,8 +8,11 @@ The firmware uses ESP-IDF through PlatformIO and a pinned Slint compiler/runtime
 | --- | --- | --- |
 | `waveshare_esp32s3_206` | 410 × 502 | Waveshare ESP32-S3 Touch AMOLED 2.06, CO5300 / FT3168, 32 MB flash |
 | `guition_jc4880p443c` | 480 × 800 | GUITION JC4880P443C, ST7701S / GT911, 16 MB flash, P4 + C6 |
+| `wheelfundisplay_164` | 280 × 456 | WFD PCB, ESP32-S31, CO5300 / FT3168, CAN; not yet in `default_envs` |
+| `wheelfundisplay_206` | 410 × 502 | WFD PCB, ESP32-S31, CO5300 / FT3168, CAN; not yet in `default_envs` |
+| `wheelfundisplay_241` | 450 × 600 | WFD PCB, ESP32-S31, RM690B0 / FT6336U, CAN; not yet in `default_envs` |
 
-See the [Waveshare S3 2.06-inch setup guide](hardware-waveshare-206.md) for its board wiring and USB recovery. The [GUITION P4 4.3-inch target](hardware-guition-43.md) requires production ESP32-P4 revision 3.1 or newer and compatible C6 companion firmware. Both targets are included in `default_envs`.
+See the [Waveshare S3 2.06-inch setup guide](hardware-waveshare-206.md) for its board wiring and USB recovery. The [GUITION P4 4.3-inch target](hardware-guition-43.md) requires production ESP32-P4 revision 3.1 or newer and compatible C6 companion firmware. Both targets are included in `default_envs`. The [Wheelie Fun Display PCB variants](hardware-wheelfundisplay.md) are built explicitly using their panel-specific environments until they pass hardware checks.
 
 [PlatformIO configuration](../platformio.ini) is the source of truth. Do not flash a different Waveshare size or revision with this target merely because it also uses an ESP32-S3.
 

@@ -38,5 +38,8 @@
 *.f3d binary
 *.f3z binary
 
+# Native SolidCraft design containers
+*.sc binary
+
 # Native EasyEDA Pro project archives
 *.epro2 binary

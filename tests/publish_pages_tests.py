@@ -79,12 +79,11 @@ class PagesPublicationTests(unittest.TestCase):
             pages.assemble(self.site, self.source)
 
     def test_hardware_downloads_survive_production_and_preview_publication(self):
-        cad = self.source / "cad/waveshare-206"
+        cad = self.source / "cad"
         cad.mkdir(parents=True)
         files = {
             "lower-clamp-cap.step": b"ISO-10303-21;\nEND-ISO-10303-21;\n",
-            "assembly.f3d": b"PK\x03\x04native archive",
-            "linked-assembly.f3z": b"PK\x03\x04linked archive",
+            "wheelie-fun-display.sc": b"PK\x03\x04native SolidCraft archive",
         }
         for name, payload in files.items():
             (cad / name).write_bytes(payload)
@@ -108,9 +107,7 @@ class PagesPublicationTests(unittest.TestCase):
             )
             for name, payload in files.items():
                 with self.subTest(destination=prefix, file=name):
-                    self.assertEqual(
-                        (prefix / "cad/waveshare-206" / name).read_bytes(), payload
-                    )
+                    self.assertEqual((prefix / "cad" / name).read_bytes(), payload)
 
     def test_preview_cannot_bootstrap_over_an_existing_live_site(self):
         (self.site / "index.html").unlink()

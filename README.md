@@ -16,8 +16,13 @@ The hardware profile inherits `common` in [platformio.ini](platformio.ini). `def
 |---|---|---|
 | `waveshare_esp32s3_206` | 410 × 502 | Waveshare AMOLED 2.06, CO5300 / FT3168 |
 | `guition_jc4880p443c` | 480 × 800 | GUITION JC4880P443C, ST7701S / GT911, P4 + C6 |
+| `wheelfundisplay_164` | 280 × 456 | WFD PCB, ESP32-S31 + 1.64-inch panel, CAN (not yet in `default_envs`) |
+| `wheelfundisplay_206` | 410 × 502 | WFD PCB, ESP32-S31 + 2.06-inch panel, CAN (not yet in `default_envs`) |
+| `wheelfundisplay_241` | 450 × 600 | WFD PCB, ESP32-S31 + 2.41-inch panel, CAN (not yet in `default_envs`) |
 
 See the [Waveshare board guide](docs/hardware-waveshare-206.md) for wiring, orientation and USB recovery. The GUITION profile requires production ESP32-P4 revision 3.1 or newer and compatible C6 radio firmware. Check [board setup](docs/hardware-guition-43.md) before installation.
+
+The [WFD hardware guide](docs/hardware-wheelfundisplay.md) covers the custom PCB, all three panel sizes and their housings. Editable mechanical CAD is in [cases and mounts](cad/README.md).
 
 Speed units and temperature units are independent saved settings. Angles use the degree symbol.
 

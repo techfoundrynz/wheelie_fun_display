@@ -1,15 +1,38 @@
 idf_build_get_property(board_driver WFD_BOARD_DRIVER)
+idf_build_get_property(renderer WFD_RENDERER)
 set(page_snapshots true)
 if(board_driver STREQUAL "waveshare_qspi")
     set(board_source "board.cpp")
-    set(renderer_source "slint_renderer_s3.cpp")
     set(board_requires espressif__esp_lcd_sh8601 espressif__esp_lcd_touch_ft5x06)
 elseif(board_driver STREQUAL "guition_p4")
     set(board_source "board_guition_p4.cpp")
-    set(renderer_source "slint_renderer_p4.cpp")
-    set(board_requires espressif__esp_lcd_touch_gt911 espressif__esp_hosted espressif__esp_wifi_remote esp_driver_ledc esp_driver_ppa)
+    set(board_requires espressif__esp_lcd_touch_gt911 espressif__esp_hosted espressif__esp_wifi_remote esp_driver_ledc)
 else()
     message(FATAL_ERROR "Select a supported custom_board_driver in the PlatformIO hardware profile")
+endif()
+# custom_renderer: "scanline" draws dirty regions line by line and sends them
+# straight to the panel; "framebuffer" composes full frames with the PPA.
+# On a QSPI board, board.cpp then presents those frames (WFD_QSPI_FRAMEBUFFER).
+set(qspi_framebuffer 0)
+if(renderer STREQUAL "scanline")
+    if(NOT board_driver STREQUAL "waveshare_qspi")
+        message(FATAL_ERROR "The scanline renderer needs a QSPI panel (custom_board_driver = waveshare_qspi)")
+    endif()
+    set(renderer_source "slint_renderer_scanline.cpp")
+elseif(renderer STREQUAL "framebuffer")
+    # sdkconfig values are not loaded during IDF's early requirements pass.
+    idf_build_get_property(target IDF_TARGET)
+    set(ppa_targets esp32p4 esp32s31)
+    if(NOT target IN_LIST ppa_targets)
+        message(FATAL_ERROR "The framebuffer renderer needs a target with a PPA (ESP32-P4 or ESP32-S31)")
+    endif()
+    set(renderer_source "slint_renderer_framebuffer.cpp")
+    list(APPEND board_requires esp_driver_ppa)
+    if(board_driver STREQUAL "waveshare_qspi")
+        set(qspi_framebuffer 1)
+    endif()
+else()
+    message(FATAL_ERROR "Set custom_renderer to scanline or framebuffer in the PlatformIO hardware profile")
 endif()
 
 idf_component_register(SRCS "main.cpp" "tuning.cpp" ${board_source} "ble.cpp" "ble_proxy.cpp" "slint_backend.cpp" "${renderer_source}" "network.cpp" "security.cpp" "ble_security.cpp" "transport.cpp" "wired_transport.cpp" "can_driver.cpp"
@@ -20,6 +43,7 @@ idf_component_register(SRCS "main.cpp" "tuning.cpp" ${board_source} "ble.cpp" "b
     ${board_requires})
 target_sources(${COMPONENT_LIB} PRIVATE ota_image.cpp vesc_update.cpp)
 target_compile_features(${COMPONENT_LIB} PUBLIC cxx_std_20)
+target_compile_definitions(${COMPONENT_LIB} PRIVATE WFD_QSPI_FRAMEBUFFER=${qspi_framebuffer})
 set(profile_enabled 0)
 set(profile_seconds 10)
 set(profile_start 0)
@@ -170,7 +194,7 @@ if(NOT slint_previous STREQUAL slint_expected OR
 endif()
 
 target_sources(${COMPONENT_LIB} PRIVATE "${gen}/dashboard.cpp")
-if(CONFIG_IDF_TARGET_ESP32P4)
+if(CONFIG_IDF_TARGET_ESP32P4 OR CONFIG_IDF_TARGET_ESP32S31)
     # Avoid relaxation over millions of generated debug labels.
     # Other objects retain normal linker optimizations.
     set_property(SOURCE "${gen}/dashboard.cpp" APPEND PROPERTY COMPILE_OPTIONS -mno-relax)

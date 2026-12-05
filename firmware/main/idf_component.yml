@@ -5,11 +5,11 @@ dependencies:
   espressif/esp_lcd_sh8601:
     version: "2.0.1~1"
     rules:
-      - if: "target == esp32s3"
+      - if: "target in [esp32s3, esp32s31]"
   espressif/esp_lcd_touch_ft5x06:
     version: "1.1.1"
     rules:
-      - if: "target == esp32s3"
+      - if: "target in [esp32s3, esp32s31]"
 
   espressif/esp_lcd_touch_gt911:
     version: "1.2.1"

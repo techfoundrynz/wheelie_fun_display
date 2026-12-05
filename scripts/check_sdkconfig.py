@@ -67,6 +67,21 @@ if target == "esp32s3":
             "CONFIG_ESP_WIFI_RX_BA_WIN": "4",
         }
     )
+elif target == "esp32s31":
+    expected.update(
+        {
+            "CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ": "320",
+            "CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL": "0",
+            "CONFIG_SPIRAM_MODE_OCT": "y",
+            "CONFIG_SPIRAM_SPEED_250M": "y",
+            "CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP": "y",
+            "CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM": "4",
+            "CONFIG_ESP_WIFI_STATIC_TX_BUFFER_NUM": "8",
+            "CONFIG_ESP_WIFI_CACHE_TX_BUFFER_NUM": "16",
+            "CONFIG_ESP_WIFI_RX_BA_WIN": "4",
+            "CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG": "y",
+        }
+    )
 elif target == "esp32p4":
     expected.update(
         {
@@ -133,4 +148,9 @@ if target == "esp32p4":
             errors.append("Bootloader SDK configuration is stale: " + name)
 if errors:
     raise SystemExit("\n".join(errors))
-print(f"SDK audit passed: {len(expected)} settings, code/RODATA in PSRAM")
+placement = (
+    "code/RODATA in PSRAM"
+    if expected.get("CONFIG_SPIRAM_XIP_FROM_PSRAM") == "y"
+    else "code/RODATA in flash"
+)
+print(f"SDK audit passed: {len(expected)} settings, {placement}")

@@ -12,6 +12,10 @@ if(NOT WFD_DEPENDENCIES_LOCK)
 endif()
 idf_build_set_property(DEPENDENCIES_LOCK "${CMAKE_SOURCE_DIR}/${WFD_DEPENDENCIES_LOCK}")
 idf_build_set_property(WFD_BOARD_DRIVER "${WFD_BOARD_DRIVER}")
+if(NOT WFD_RENDERER)
+    message(FATAL_ERROR "WFD_RENDERER must come from custom_renderer in the PlatformIO hardware profile")
+endif()
+idf_build_set_property(WFD_RENDERER "${WFD_RENDERER}")
 # Hosted/Wi-Fi Remote Kconfig selects its compatibility headers by SDK major.minor.
 # PlatformIO does not run idf.py's environment setup, so supply it from the SDK.
 if(WFD_BOARD_DRIVER STREQUAL "guition_p4")

@@ -113,6 +113,11 @@ fn status_marquee() {
 }
 
 #[test]
+fn touch_unavailable_notice() {
+    check_layouts(Some("--touch-notice-fixtures"), LAYOUTS);
+}
+
+#[test]
 fn safe_area_axes() {
     check_layouts(Some("--safe-area-fixtures"), LAYOUTS);
 }

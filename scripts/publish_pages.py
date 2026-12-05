@@ -59,8 +59,7 @@ def validate_source(source):
         ".bin",
         ".zip",
         ".step",
-        ".f3d",
-        ".f3z",
+        ".sc",
         ".epro2",
     }
     total = 0

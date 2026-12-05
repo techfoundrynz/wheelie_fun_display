@@ -2,12 +2,34 @@ import fs from "node:fs";
 import path from "node:path";
 import { root } from "./content.ts";
 
+export function prepareDownloads(sourceRoot: string, output: string) {
+  const downloads: [string, string[]][] = [
+    ["cad", [".sc", ".step", ".png", ".gif", ".webp"]],
+    ["pcb", [".epro2"]],
+  ];
+  for (const [directory, extensions] of downloads) {
+    // Rebuild owned downloads so retired models cannot survive a later build.
+    fs.rmSync(path.join(output, directory), { recursive: true, force: true });
+    for (const entry of fs.readdirSync(path.join(sourceRoot, directory), {
+      recursive: true,
+      withFileTypes: true,
+    })) {
+      if (!entry.isFile() || !extensions.includes(path.extname(entry.name))) continue;
+      const source = path.join(entry.parentPath, entry.name);
+      const destination = path.join(output, path.relative(sourceRoot, source));
+      fs.mkdirSync(path.dirname(destination), { recursive: true });
+      fs.copyFileSync(source, destination);
+    }
+  }
+}
+
 export function prepareAssets(images = path.join(root, ".cache/pages/docs-images")) {
   const output = path.join(root, ".cache/docs-public");
   fs.mkdirSync(path.join(output, "assets/fonts"), { recursive: true });
   fs.copyFileSync(path.join(root, "docs/site/style.css"), path.join(output, "assets/style.css"));
   for (const name of ["Roboto.ttf", "Roboto-OFL.txt"])
     fs.copyFileSync(path.join(root, "ui/fonts", name), path.join(output, "assets/fonts", name));
+  fs.rmSync(path.join(output, "assets/images"), { recursive: true, force: true });
   fs.cpSync(path.join(root, "docs/images"), path.join(output, "assets/images"), {
     recursive: true,
   });
@@ -21,22 +43,7 @@ export function prepareAssets(images = path.join(root, ".cache/pages/docs-images
     fs.copyFileSync(manifest, path.join(output, "assets/images/manifest.json"));
   } else if (process.env.DOCS_BUILD === "1")
     throw new Error("Generate documentation screenshots before building the production site.");
-  const downloads: [string, string[]][] = [
-    ["cad", [".step", ".f3d", ".f3z"]],
-    ["pcb", [".epro2"]],
-  ];
-  for (const [directory, extensions] of downloads) {
-    for (const entry of fs.readdirSync(path.join(root, directory), {
-      recursive: true,
-      withFileTypes: true,
-    })) {
-      if (!entry.isFile() || !extensions.includes(path.extname(entry.name))) continue;
-      const source = path.join(entry.parentPath, entry.name);
-      const destination = path.join(output, path.relative(root, source));
-      fs.mkdirSync(path.dirname(destination), { recursive: true });
-      fs.copyFileSync(source, destination);
-    }
-  }
+  prepareDownloads(root, output);
   const icon = fs.readFileSync(path.join(root, "docs/site/bike.svg"), "utf8").trim();
   const [x, y, width, height] = /viewBox="([^"]+)"/.exec(icon)![1].split(" ").map(Number);
   const fit = `translate(16 16) scale(${(28.8 / Math.max(width, height)).toFixed(9)}) translate(${-(x + width / 2)} ${-(y + height / 2)})`;

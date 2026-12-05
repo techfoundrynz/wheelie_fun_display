@@ -37,6 +37,12 @@ driver = env.GetProjectOption("custom_board_driver")
 if not re.fullmatch(r"[a-z0-9_]+", driver):
     raise ValueError("Invalid board driver name")
 args += " -DWFD_BOARD_DRIVER=" + driver
+renderer = env.GetProjectOption("custom_renderer", "")
+if renderer not in ("scanline", "framebuffer"):
+    raise ValueError(
+        "Set custom_renderer to scanline or framebuffer in the hardware profile"
+    )
+args += " -DWFD_RENDERER=" + renderer
 args += " -DWFD_DEPENDENCIES_LOCK=config/dependencies." + hardware_id + ".lock"
 build.mkdir(parents=True, exist_ok=True)
 generated = root / ".pio/generated" / hardware_id

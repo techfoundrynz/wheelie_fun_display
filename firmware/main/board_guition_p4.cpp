@@ -13,6 +13,7 @@
 #include "esp_lcd_panel_io.h"
 #include "esp_lcd_touch_gt911.h"
 #include "esp_ldo_regulator.h"
+#include "esp_log.h"
 #include "esp_timer.h"
 #include "freertos/task.h"
 #include "render_profile.hpp"
@@ -75,6 +76,28 @@ void init_brightness() {
   channel.duty = 0;
   ESP_ERROR_CHECK(ledc_channel_config(&channel));
   brightness_ready = true;
+}
+
+// GT911 at its strapped address. Failure leaves the display running untouched.
+esp_err_t init_touch(i2c_master_bus_handle_t i2c, esp_lcd_touch_handle_t &handle) {
+  int address = ESP_LCD_TOUCH_IO_I2C_GT911_ADDRESS;
+  if (i2c_master_probe(i2c, address, 100) != ESP_OK)
+    address = ESP_LCD_TOUCH_IO_I2C_GT911_ADDRESS_BACKUP;
+  ESP_RETURN_ON_ERROR(i2c_master_probe(i2c, address, 100), "display", "No GT911 touch controller");
+  esp_lcd_panel_io_i2c_config_t touch_io{};
+  touch_io.dev_addr = address;
+  touch_io.control_phase_bytes = 1;
+  touch_io.lcd_cmd_bits = 16;
+  touch_io.flags.disable_control_phase = true;
+  touch_io.scl_speed_hz = 400000;
+  esp_lcd_panel_io_handle_t touch_control;
+  ESP_RETURN_ON_ERROR(esp_lcd_new_panel_io_i2c(i2c, &touch_io, &touch_control), "display", "Touch I/O failed");
+  esp_lcd_touch_config_t touch{};
+  touch.x_max = panel_width;
+  touch.y_max = panel_height;
+  touch.rst_gpio_num = GPIO_NUM_NC; // Reset completed before probing the strapped address.
+  touch.int_gpio_num = GPIO_NUM_NC;
+  return esp_lcd_touch_new_i2c_gt911(touch_control, &touch, &handle);
 }
 
 } // namespace
@@ -149,24 +172,10 @@ Display init() {
   i2c_master_bus_handle_t i2c;
   ESP_ERROR_CHECK(i2c_new_master_bus(&i2c_config, &i2c));
   reset_pin(TP_RST, 10, 50);
-  int address = ESP_LCD_TOUCH_IO_I2C_GT911_ADDRESS;
-  if (i2c_master_probe(i2c, address, 100) != ESP_OK)
-    address = ESP_LCD_TOUCH_IO_I2C_GT911_ADDRESS_BACKUP;
-  ESP_ERROR_CHECK(i2c_master_probe(i2c, address, 100));
-  esp_lcd_panel_io_i2c_config_t touch_io{};
-  touch_io.dev_addr = address;
-  touch_io.control_phase_bytes = 1;
-  touch_io.lcd_cmd_bits = 16;
-  touch_io.flags.disable_control_phase = true;
-  touch_io.scl_speed_hz = 400000;
-  esp_lcd_panel_io_handle_t touch_control;
-  ESP_ERROR_CHECK(esp_lcd_new_panel_io_i2c(i2c, &touch_io, &touch_control));
-  esp_lcd_touch_config_t touch{};
-  touch.x_max = panel_width;
-  touch.y_max = panel_height;
-  touch.rst_gpio_num = GPIO_NUM_NC; // Reset completed before probing the strapped address.
-  touch.int_gpio_num = GPIO_NUM_NC;
-  ESP_ERROR_CHECK(esp_lcd_touch_new_i2c_gt911(touch_control, &touch, &display.touch));
+  if (const auto err = init_touch(i2c, display.touch); err != ESP_OK) {
+    ESP_LOGE("display", "Touch controller unavailable (%s); continuing without touch", esp_err_to_name(err));
+    display.touch = nullptr;
+  }
   brightness(70);
   return display;
 }

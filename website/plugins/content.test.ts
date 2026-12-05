@@ -24,14 +24,15 @@ test("existing Markdown sources keep their routes, anchors and downloadable file
       );
     });
   }
-  const page = catalog.find((page) => page.route === "hardware/guition-43/case-mount")!;
+  const page = catalog.find((page) => page.route === "hardware/cases-mounts")!;
+  assert.strictEqual(rewriteUrl("../docs/user-guide.md#tune", page, catalog), "../../guide/#tune");
   assert.strictEqual(
-    rewriteUrl("../../docs/user-guide.md#tune", page, catalog),
-    "../../../guide/#tune",
+    rewriteUrl("wheelie-fun-display.sc", page, catalog),
+    "../../cad/wheelie-fun-display.sc",
   );
   assert.strictEqual(
-    rewriteUrl("rear-casing.step", page, catalog),
-    "../../../cad/guition-43/rear-casing.step",
+    rewriteUrl("images/gallery-overview.png", page, catalog),
+    "../../cad/images/gallery-overview.png",
   );
   assert.throws(() => rewriteUrl("../../../../private.txt", page, catalog), /escapes repository/);
 });

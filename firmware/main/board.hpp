@@ -6,6 +6,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "hardware_metadata.h"
+#include <cstddef>
 #include <cstdint>
 
 namespace board
@@ -21,6 +22,21 @@ constexpr auto orientation = bike::orientation_from_degrees(DISPLAY_ROTATION);
 constexpr int panel_width = bike::panel_width, panel_height = bike::panel_height;
 
 constexpr int width = bike::display_width(orientation), height = bike::display_height(orientation);
+
+// Full native RGB565 frame, rounded up so PPA/cache-synced buffers end on a
+// cache line (410x502 frames are not a multiple of 64 bytes).
+constexpr size_t framebuffer_bytes = (size_t(panel_width) * panel_height * sizeof(uint16_t) + 127) & ~size_t(127);
+
+// Full framebuffers the PPA renderer rotates through. A QSPI board may set
+// DISP_FRAMEBUFFERS above 2 so rendering can run ahead of TE-paced transfers;
+// an acquired buffer is then frame_buffers frames old.
+#if WFD_QSPI_FRAMEBUFFER && defined(DISP_FRAMEBUFFERS)
+constexpr unsigned frame_buffers = DISP_FRAMEBUFFERS;
+#else
+constexpr unsigned frame_buffers = 2;
+#endif
+
+static_assert(frame_buffers >= 2 && frame_buffers <= 4, "DISP_FRAMEBUFFERS must be 2 to 4");
 
 #if !DISPLAY_NATIVE_RGB565
 constexpr int tile_rows = 20;

@@ -136,6 +136,7 @@ extern "C" void app_main() {
   auto display = board::init();
   init_slint_backend(display);
   auto ui = Dashboard::create();
+  ui->set_touch_available(display.touch != nullptr);
   ui->set_display_safe_inset_x(DISPLAY_SAFE_INSET_X);
   ui->set_display_safe_inset_y(DISPLAY_SAFE_INSET_Y);
   ui->set_initial_width(board::width);

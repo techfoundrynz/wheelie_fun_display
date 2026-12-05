@@ -1238,6 +1238,58 @@ fn main() {
         println!("{width}x{height}: keyboard typing and modal touch isolation passed");
         return;
     }
+    if args.iter().any(|arg| arg == "--touch-notice-fixtures") {
+        ui.set_animations_enabled(false);
+        let (inset_x, inset_y) = (38., 24.);
+        ui.set_display_safe_inset_x(inset_x);
+        ui.set_display_safe_inset_y(inset_y);
+        frame(&window, &clock, 0, &mut pixels, width);
+        assert!(
+            i_slint_backend_testing::ElementHandle::find_by_element_id(
+                &ui,
+                "Dashboard::touch-banner"
+            )
+            .next()
+            .is_none(),
+            "touch notice shown while touch works"
+        );
+        ui.set_touch_available(false);
+        frame(&window, &clock, 10, &mut pixels, width);
+        let banner = element(&ui, "Dashboard::touch-banner");
+        let text = element(&ui, "Dashboard::touch-notice");
+        let (p, size) = (banner.absolute_position(), banner.size());
+        let content = element(&ui, "SafeArea::content");
+        let (c, csize) = (content.absolute_position(), content.size());
+        assert!(
+            p.x >= c.x && p.y >= c.y,
+            "notice starts outside the safe area"
+        );
+        assert!(
+            p.x + size.width <= c.x + csize.width + 0.5
+                && p.y + size.height <= c.y + csize.height + 0.5,
+            "notice ends outside the safe area"
+        );
+        assert!(
+            text.size().height <= size.height,
+            "notice text overflows its banner"
+        );
+        assert!(
+            size.height <= height as f32 / 3.,
+            "notice covers too much of the dashboard"
+        );
+        // Mostly the danger red across the banner body.
+        let red = element_pixels(&banner, &pixels, width)
+            .iter()
+            .filter(|px| px.r > 200 && px.g < 120 && px.b < 120)
+            .count();
+        assert!(
+            red > (size.width * size.height * 0.5) as usize,
+            "notice not drawn"
+        );
+        capture("touch-notice", &pixels, width, height);
+        println!("{width}x{height}: touch-unavailable notice inside safe area passed");
+        return;
+    }
     if args.iter().any(|arg| arg == "--safe-area-fixtures") {
         ui.set_animations_enabled(false);
         frame(&window, &clock, 0, &mut pixels, width);

@@ -5,8 +5,20 @@
 #include <cstdint>
 #include <functional>
 
+#ifndef DISPLAY_RGB565_BIG_ENDIAN
+  #error "Set DISPLAY_RGB565_BIG_ENDIAN in the hardware profile: 1 for panels that take big-endian RGB565"
+#endif
+
 namespace slint_rendering
 {
+
+// The panel's RGB565 byte order, from the hardware profile. QSPI panels such
+// as the CO5300 take big-endian pixels; the GUITION DPI framebuffer is native.
+#if DISPLAY_RGB565_BIG_ENDIAN
+using Pixel = slint::platform::Rgb565BigEndianPixel;
+#else
+using Pixel = slint::platform::Rgb565Pixel;
+#endif
 
 struct Work {
   uint32_t wait_us = 0, calls = 0, pixels = 0;

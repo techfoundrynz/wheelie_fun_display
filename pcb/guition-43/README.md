@@ -1,6 +1,6 @@
 # GUITION CAN breakout board
 
-This board adds a CAN transceiver and vehicle connector to the GUITION 4.3-inch display's expansion header. It is a separate PCB project from the [case and handlebar mount](../../cad/guition-43/README.md).
+This board adds a CAN transceiver and vehicle connector to the GUITION 4.3-inch display's expansion header. It is a separate PCB project from the [case and handlebar mount](../../cad/README.md).
 
 ## Setup checklist
 
