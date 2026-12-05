@@ -192,16 +192,16 @@ def main() -> None:
             tap_settings()
             page.wait_for_timeout(300)
             assert state("page") == 3
-            page.evaluate("window.wheelieFunDisplay.scroll(205, 250, -80)")
+            page.evaluate("window.wheelieFunDisplay.scroll(205, 250, -152)")
             page.wait_for_timeout(300)
-            tap(200, page_top + 282 - 80)
+            tap(200, page_top + 352 - 152)
             assert state("metric") is False
             page.wait_for_function(
                 "window.wheelieFunDisplay.state('trip') === '7.67 mi' && window.wheelieFunDisplay.state('odometer') === '7671.2 mi'"
             )
             assert state("trip") == "7.67 mi"
             assert state("odometer") == "7671.2 mi"
-            tap(200, page_top + 354 - 80)
+            tap(200, page_top + 424 - 152)
             assert state("celsius") is False
             assert state("motor") == "108°F"
             page.locator("#orientation").click()
