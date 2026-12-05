@@ -1,7 +1,7 @@
 {
   "channel": "release",
-  "version": "0.1.5",
-  "release_url": "https://github.com/techfoundrynz/wheelie_fun_display/releases/tag/v0.1.5",
+  "version": "0.1.7",
+  "release_url": "https://github.com/techfoundrynz/wheelie_fun_display/releases/tag/v0.1.7",
   "boards": [
     {
       "environment": "waveshare_esp32s3_206",
@@ -9,12 +9,12 @@
       "available": true,
       "compatibility": "",
       "chip_family": "ESP32-S3",
-      "version": "0.1.5",
+      "version": "0.1.7",
       "file": "waveshare_esp32s3_206-factory.bin",
-      "size": 4890544,
-      "sha256": "b17e9ca28598fb9b326a45f72dc7233e1315bdc3ee5a039e84b6fffec7cd33b1",
-      "manifest": "firmware/waveshare_esp32s3_206-b17e9ca28598fb9b326a45f72dc7233e1315bdc3ee5a039e84b6fffec7cd33b1/waveshare_esp32s3_206.json",
-      "download": "firmware/waveshare_esp32s3_206-b17e9ca28598fb9b326a45f72dc7233e1315bdc3ee5a039e84b6fffec7cd33b1/waveshare_esp32s3_206-factory.bin"
+      "size": 5183104,
+      "sha256": "74d9e325805da6a40da2fcf4b8a5d146fb94a65c169a06c0e930e49eb92f0c7c",
+      "manifest": "firmware/waveshare_esp32s3_206-74d9e325805da6a40da2fcf4b8a5d146fb94a65c169a06c0e930e49eb92f0c7c/waveshare_esp32s3_206.json",
+      "download": "firmware/waveshare_esp32s3_206-74d9e325805da6a40da2fcf4b8a5d146fb94a65c169a06c0e930e49eb92f0c7c/waveshare_esp32s3_206-factory.bin"
     },
     {
       "environment": "guition_jc4880p443c",
@@ -22,12 +22,12 @@
       "available": true,
       "compatibility": "For ESP32-P4 revision 3.1 or newer. Incompatible with pre-v3 boards.",
       "chip_family": "ESP32-P4",
-      "version": "0.1.5",
+      "version": "0.1.7",
       "file": "guition_jc4880p443c-factory.bin",
-      "size": 4971312,
-      "sha256": "e966c7f6576720e6f9a222d5eebc074fab1128c3cf185d1f1f422712a82ab896",
-      "manifest": "firmware/guition_jc4880p443c-e966c7f6576720e6f9a222d5eebc074fab1128c3cf185d1f1f422712a82ab896/guition_jc4880p443c.json",
-      "download": "firmware/guition_jc4880p443c-e966c7f6576720e6f9a222d5eebc074fab1128c3cf185d1f1f422712a82ab896/guition_jc4880p443c-factory.bin"
+      "size": 5265280,
+      "sha256": "3b258918b3ccbefbd0df840439f597603e359d238b78379787f7d16c2ce068f0",
+      "manifest": "firmware/guition_jc4880p443c-3b258918b3ccbefbd0df840439f597603e359d238b78379787f7d16c2ce068f0/guition_jc4880p443c.json",
+      "download": "firmware/guition_jc4880p443c-3b258918b3ccbefbd0df840439f597603e359d238b78379787f7d16c2ce068f0/guition_jc4880p443c-factory.bin"
     }
   ]
 }
