@@ -26,7 +26,7 @@ pio run
 python scripts/check_sdkconfig.py --all
 ```
 
-`pio run` builds all supported `default_envs`. The project pins Espressif platform 8.0.0 / ESP-IDF 6.1 in the common environment and a matching pinned Slint compiler/runtime pair. The Slint compiler and runtime are downloaded together with checksum verification.
+`pio run` builds all supported `default_envs`. The project pins Espressif platform 9.0.0 / ESP-IDF 6.1.1 in the common environment and a matching pinned Slint compiler/runtime pair. The Slint compiler and runtime are downloaded together with checksum verification.
 
 Slint generation uses a content fingerprint of the UI/resources, compiler, font-preparation script and font plan/options. Unchanged inputs reuse the matching generated header/source pair: glyph ordering can vary between compiler runs, so unnecessary regeneration otherwise causes spurious changes and recompilation. Missing outputs or changed inputs regenerate the pair; the fingerprint is committed only after generation and font preparation succeed. Build checks cover preservation of both output hashes for unchanged inputs.
 
@@ -77,7 +77,7 @@ This downloads the pinned language server/live preview and writes the machine-sp
 
 ## Desktop simulator
 
-Install a Rust toolchain, then run:
+Install Rust 1.96 or newer, which Slint 1.20 requires, then run the commands below. If your default toolchain is another one, such as `esp`, use `cargo +stable`.
 
 ```sh
 cargo run --locked --manifest-path simulator/Cargo.toml

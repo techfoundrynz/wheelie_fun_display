@@ -77,7 +77,7 @@ pio run -e guition_jc4880p443c
 
 The pinned Slint release supplies matching compiler and MCU runtime assets for ESP32-S3 and ESP32-P4. Firmware builds download and verify those assets; a local Rust runtime bootstrap is not required.
 
-Both profiles use the common PlatformIO Espressif32 8.0.0 and ESP-IDF 6.1 pins. The P4 profile selects production silicon and its 400 MHz CPU setting. Shared settings live in `sdkconfig.defaults`; architecture-specific values live in `config/`. Managed component versions are pinned once in `firmware/main/idf_component.yml`; each chip has its own generated dependency lock.
+Both profiles use the common PlatformIO Espressif32 9.0.0 and ESP-IDF 6.1.1 pins. The P4 profile selects production silicon and its 400 MHz CPU setting. Shared settings live in `sdkconfig.defaults`; architecture-specific values live in `config/`. Managed component versions are pinned once in `firmware/main/idf_component.yml`; each chip has its own generated dependency lock.
 
 For a published release, the [browser installer](https://techfoundrynz.github.io/wheelie_fun_display/install/) flashes the complete P4 image. It does not replace the C6 companion firmware; prepare that separately as described in [ESP32-C6 radio firmware](#esp32-c6-radio-firmware).
 

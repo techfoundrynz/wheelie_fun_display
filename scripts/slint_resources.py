@@ -38,7 +38,7 @@ def check_fonts(target, source, env):
     generated_cpp = generated / "dashboard.cpp"
     names = set(
         re.findall(
-            r"^constinit const slint::cbindgen_private::(?:BitmapGlyph|BitmapGlyphs|BitmapFont) (slint_embedded_resource_\w+)",
+            r"^constinit const \S*\bBitmap(?:Glyphs?|Font)\b\S* (slint_embedded_resource_\w+)",
             generated_cpp.read_text(encoding="utf-8"),
             re.MULTILINE,
         )

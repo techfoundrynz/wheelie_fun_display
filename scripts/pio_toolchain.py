@@ -1,7 +1,7 @@
 """Apply a board's explicit compiler prefix before PlatformIO clones build environments.
 
-The pinned espressif32 8.0.0 builder only recognizes C3/C6 as RISC-V.
-Keep P4 selection in our board profile without modifying installed packages.
+The pinned espressif32 9.0.0 builder does not recognize P4 or S31 as RISC-V.
+Keep their selection in our board profiles without modifying installed packages.
 """
 
 Import("env")
