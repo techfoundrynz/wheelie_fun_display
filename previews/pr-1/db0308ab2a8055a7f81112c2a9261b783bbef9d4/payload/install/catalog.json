@@ -1,0 +1,33 @@
+{
+  "channel": "local",
+  "version": "0.1.7",
+  "release_url": null,
+  "boards": [
+    {
+      "environment": "waveshare_esp32s3_206",
+      "label": "Waveshare ESP32-S3 AMOLED 2.06",
+      "available": true,
+      "compatibility": "",
+      "chip_family": "ESP32-S3",
+      "version": "0.1.7",
+      "file": "waveshare_esp32s3_206-factory.bin",
+      "size": 5284992,
+      "sha256": "9c571465982fdaa526dec34578dfaa79d4db7b7fa7b303d2708e9e53f04997a0",
+      "manifest": "firmware/waveshare_esp32s3_206-9c571465982fdaa526dec34578dfaa79d4db7b7fa7b303d2708e9e53f04997a0/waveshare_esp32s3_206.json",
+      "download": "firmware/waveshare_esp32s3_206-9c571465982fdaa526dec34578dfaa79d4db7b7fa7b303d2708e9e53f04997a0/waveshare_esp32s3_206-factory.bin"
+    },
+    {
+      "environment": "guition_jc4880p443c",
+      "label": "GUITION JC4880P443C 4.3",
+      "available": true,
+      "compatibility": "For ESP32-P4 revision 3.1 or newer. Incompatible with pre-v3 boards.",
+      "chip_family": "ESP32-P4",
+      "version": "0.1.7",
+      "file": "guition_jc4880p443c-factory.bin",
+      "size": 5332496,
+      "sha256": "ef6199ccc33bd0b070f8ee88142b9db3989bbc4af419b38dbe3e17f14e539201",
+      "manifest": "firmware/guition_jc4880p443c-ef6199ccc33bd0b070f8ee88142b9db3989bbc4af419b38dbe3e17f14e539201/guition_jc4880p443c.json",
+      "download": "firmware/guition_jc4880p443c-ef6199ccc33bd0b070f8ee88142b9db3989bbc4af419b38dbe3e17f14e539201/guition_jc4880p443c-factory.bin"
+    }
+  ]
+}

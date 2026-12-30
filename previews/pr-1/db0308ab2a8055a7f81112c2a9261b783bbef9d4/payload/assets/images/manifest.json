@@ -1,0 +1,30 @@
+{
+  "renderer": "shared Slint software renderer",
+  "fixture": "illustrative connected values; no physical device connected",
+  "images": [
+    "ride-portrait.png",
+    "ride-portrait.webp",
+    "ride-landscape.png",
+    "ride-guition-landscape.png",
+    "ride-guition-portrait.png",
+    "stats-guition-landscape.png",
+    "wheel-e-portrait.png",
+    "stats.png",
+    "stats-bms.png",
+    "stats-cells.png",
+    "tune.png",
+    "tune-wheelie.png",
+    "tune-slider.png",
+    "tune-confirmation.png",
+    "vehicle-settings.png",
+    "settings-410x502.png",
+    "connections-settings.png",
+    "wifi-keyboard.png",
+    "updates.png",
+    "about.png",
+    "ble-pairing.png",
+    "pin-entry.png",
+    "pattern-entry.png",
+    "proxy-pairing-code.png"
+  ]
+}
