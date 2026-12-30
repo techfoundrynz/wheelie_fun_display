@@ -3179,19 +3179,12 @@ fn main() {
             window.draw_if_needed(|renderer| {
                 renderer.set_rendering_rotation(rotation);
                 renderer.set_repaint_buffer_type(RepaintBufferType::ReusedBuffer);
-                renderer.set_dirty_region_alignment(
-                    slint::platform::software_renderer::DirtyRegionAlignment::new(
-                        width as u16,
-                        height as u16,
-                    ),
-                );
+                renderer.set_dirty_region_alignment(width as u16, height as u16);
                 renderer.render_by_line(Lines {
                     pixels: &mut pixels,
                     stride: width,
                 });
-                renderer.set_dirty_region_alignment(
-                    slint::platform::software_renderer::DirtyRegionAlignment::new(2, 2),
-                );
+                renderer.set_dirty_region_alignment(2, 2);
             });
             assert_eq!(
                 PIXEL_WORK.with(Cell::get),

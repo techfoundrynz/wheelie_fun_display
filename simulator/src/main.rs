@@ -34,25 +34,28 @@ fn main() -> Result<(), slint::PlatformError> {
     let ui = Dashboard::new()?;
     ui.set_device_label("Desktop simulator".into());
     {
-        use slint::winit_030::{EventResult, WinitWindowAccessor, winit};
+        use slint::winit_031::{EventResult, WinitWindowAccessor, winit};
         let weak = ui.as_weak();
         let mut down = false;
         ui.window().on_winit_window_event(move |_, event| {
             let contact = match event {
-                winit::event::WindowEvent::MouseInput {
+                winit::event::WindowEvent::PointerButton {
                     state,
-                    button: winit::event::MouseButton::Left,
+                    button:
+                        winit::event::ButtonSource::Mouse(winit::event::MouseButton::Left)
+                        | winit::event::ButtonSource::Touch { .. },
                     ..
                 } => {
                     down = *state == winit::event::ElementState::Pressed;
                     true
                 }
-                winit::event::WindowEvent::CursorMoved { .. } if down => true,
-                winit::event::WindowEvent::Touch(touch) => {
-                    down = matches!(
-                        touch.phase,
-                        winit::event::TouchPhase::Started | winit::event::TouchPhase::Moved
-                    );
+                winit::event::WindowEvent::PointerMoved { .. } if down => true,
+                // A canceled touch leaves without releasing.
+                winit::event::WindowEvent::PointerLeft {
+                    kind: winit::event::PointerKind::Touch(_),
+                    ..
+                } if down => {
+                    down = false;
                     true
                 }
                 winit::event::WindowEvent::Focused(false) if down => {

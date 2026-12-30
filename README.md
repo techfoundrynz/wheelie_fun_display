@@ -64,7 +64,7 @@ pio run -e waveshare_esp32s3_206 -t upload --upload-port COM9
 pio device monitor --port COM9
 ```
 
-The firmware pins Espressif platform 8.0.0 / ESP-IDF 6.1 for both targets, with a pinned Slint compiler/runtime pair. The compiler and runtime are consumed together with release-asset checksum verification; no Rust toolchain is needed for firmware builds. Application outputs are `.pio/build/<environment>/firmware.bin`.
+The firmware pins Espressif platform 9.0.0 / ESP-IDF 6.1.1 for both targets, with a pinned Slint compiler/runtime pair. The compiler and runtime are consumed together with release-asset checksum verification; no Rust toolchain is needed for firmware builds. Application outputs are `.pio/build/<environment>/firmware.bin`.
 
 The OTA partition table replaces the original factory-only layout. **Install this version once over USB with its matching bootloader, partition table and OTA initialization data.** Future application images can then use OTA. App slots are 7 MiB each; NVS remains at its existing address. `sdkconfig.defaults` supplies shared settings; flash size comes from the PlatformIO profile. The build generates combined defaults and regenerates SDK configuration when either changes.
 

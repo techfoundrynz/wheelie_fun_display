@@ -33,7 +33,7 @@ SDK changes invalidate cached linker scripts and bootloader configuration. Post-
 | Wi-Fi RX block-ack window | 4 | Keep the window within the four static RX buffers, per IDF Kconfig guidance |
 | TLS heap | External PSRAM | TLS buffers must not exhaust internal DMA/task memory |
 | PSRAM test, assertions, watchdogs | Retained | No check is disabled for speed |
-| Slint | `mcu-v1.19.5` | Hardened bitmap/geometry caches and direct scanline rendering |
+| Slint | `mcu-v1.20.1` | Hardened bitmap/geometry caches and direct scanline rendering |
 | Panel QSPI | 80 MHz | Hardware-profile clock supplied by DISP_QSPI_HZ |
 
 `scripts/check_sdkconfig.py` checks the generated configuration so silent Kconfig fallback is detected. ESP-IDF's derived image/header flash mode can say `dio` while the bootloader's selected `CONFIG_ESPTOOLPY_FLASHMODE_QIO=y` enables QIO after initial boot; audit the choice symbol as well as the runtime boot log.

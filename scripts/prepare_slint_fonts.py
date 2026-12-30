@@ -5,17 +5,31 @@ import re
 from pathlib import Path
 
 HEADER = '#include "dashboard.h"'
-FONT_TYPE = r"slint::cbindgen_private::(?:BitmapGlyph|BitmapGlyphs|BitmapFont)"
+# Slint 1.20 writes `::slint` and a storage argument for fonts in statics.
+FONT_TYPE = (
+    r"(?:::)?slint::cbindgen_private::(?:BitmapGlyph|BitmapGlyphs|BitmapFont)"
+    r"(?:<(?:::)?slint::cbindgen_private::StaticStorage>)?"
+)
 FONT_RESOURCE = re.compile(
     rf"^(?:constinit )?const ({FONT_TYPE}) "
     r"(slint_embedded_resource_\w+)(\[\d+\])? = ([\s\S]*?);",
     re.MULTILINE,
 )
-FONT_DEFINITION = re.compile(rf"^\s*[^;\n]*\b{FONT_TYPE}\s+\w+[^;\n]*=", re.MULTILINE)
-RESOURCE_SLICE = re.compile(
-    r"slint::private_api::make_slice\(\s*(slint_embedded_resource_\w+)\s*,\s*(\d+)\s*\)"
+# Any font table, however its type is written, to find those FONT_RESOURCE misses.
+FONT_DEFINITION = re.compile(
+    r"^[^;\n=]*\bBitmap(?:Glyphs?|Font)\b[^;\n=]*\bslint_embedded_resource_\w+[^;\n=]*=",
+    re.MULTILINE,
 )
-HELPER_SLICE = re.compile(r"wfd_font_slice\(slint_embedded_resource_\w+, \d+\)")
+RESOURCE_SLICE = re.compile(
+    r"(?:::)?slint::private_api::make_slice\(\s*(slint_embedded_resource_\w+)\s*,\s*(\d+)\s*\)"
+)
+# Glyphs that the font plan leaves without pixels.
+EMPTY_SLICE = re.compile(
+    r"(?:::)?slint::private_api::make_slice<uint8_t>\(\s*nullptr\s*,\s*0\s*\)"
+)
+HELPER_SLICE = re.compile(
+    r"wfd_font_slice\((?:slint_embedded_resource_\w+, \d+|&wfd_no_pixels, 0)\)"
+)
 FONT_SLICE_HELPER = """
 // Generated resource arrays have static addresses, including empty arrays.
 // Avoid dynamic slice initialization and keep immutable font metadata in flash.
@@ -23,6 +37,8 @@ template<typename T>
 constexpr slint::cbindgen_private::Slice<T> wfd_font_slice(const T *ptr, size_t len) {
     return {const_cast<T *>(ptr), len};
 }
+// Rust slices must not be null, even when they are empty.
+inline constexpr uint8_t wfd_no_pixels = 0;
 """
 
 
@@ -45,6 +61,7 @@ def prepare_font_resources(content: str) -> str:
         body = RESOURCE_SLICE.sub(
             lambda item: f"wfd_font_slice({item[1]}, {item[2]})", body
         )
+        body = EMPTY_SLICE.sub("wfd_font_slice(&wfd_no_pixels, 0)", body)
         if "make_slice" in body:
             raise ValueError("Unrecognized font slice initializer: " + name)
         aggregate = HELPER_SLICE.sub("0", body)
